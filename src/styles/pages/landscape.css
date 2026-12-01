@@ -1,0 +1,95 @@
+/* --------------------------------------------------------------
+   LANDSCAPE ARCHITECTURE PAGE: positions
+   (Figma frame "landscape architecture page").
+   A few things sit a few px off the grid in Figma, those use
+   --nx / --ny nudges or exact --x/--y/--w/--h so it matches 1:1.
+
+   Reminder of the grid: column lefts are 30, 184, 338, 492, 646, 800,
+   954, 1108 and row tops are 30, 190, 350, 510, 670, 830, 990, 1150,
+   1310, 1470, 1630, 1790, 1950 (px from the top left of the page).
+   -------------------------------------------------------------- */
+
+body[data-page='landscape'] { --page-h: 2128px; }
+
+/* -- Bachelor project 2025 -- */
+
+/* "bachelor project 2025", row 3 on the left */
+#la-title {
+  --col: 1; --row: 3; /* Figma: y 350, right on row 3 */
+}
+
+/* The project description: two columns of body text at the top right, each
+   left-aligned and in the middle of its box from top to bottom.
+     description   the site and its history  (Figma 57:14: x 645, y 182, 294 x 628)
+     description2  what the project does     (Figma 99:9:  x 952, y 163, 294 x 628)
+   In Figma these two have a 20px line height, a bit tighter than the bio on
+   the frontpage (25px, the body text style's own). If I want them the same,
+   I delete the two line-height lines. */
+#la-description   { --x: 645px; --y: 182px; --w: 294px; --h: 628px; line-height: 20px; }
+#la-description-2 { --x: 952px; --y: 163px; --w: 294px; --h: 628px; line-height: 20px; }
+
+/* Two small captions under the title, side by side: "Year / 2025" (Figma
+   x 30, y 471) and "Location / Roskilde, DK" (x 92, y 471). The second line
+   starts right under the first (y 485), so there's no gap between them.
+   The labels ("Year", "Location") are bold. */
+#la-year     { --x: 30px; --y: 471px; }
+#la-location { --x: 92px; --y: 471px; }
+#la-year, #la-location {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+#la-year dt, #la-location dt { font-weight: 700; }
+
+/* The three isometrics in one box, switching from one to the next
+   (existing, 50 years, 100 years, and around again). On the right, next to
+   the big image: Figma x 644, y 995, 607 x 520px. The drawings are wider than
+   the box (about 1.93 : 1), and "fit": "contain" shows them whole, so there's
+   some empty space above and below them inside the box.
+   How fast it switches is cycleInterval in config.js (images), or the B panel.
+   The slide-in and hover zoom are switched off in the HTML. If I turn them on
+   again, these are their settings:
+     --zoom-from        the point it grows from on hover (right side, so it
+                        never goes past the page's right edge)
+     --reveal-duration  how long the slide up from below the window takes */
+#la-isometrics {
+  --x: 644px; --y: 995px; --w: 607px; --h: 520px;
+  --zoom-from: right center;
+  --reveal-duration: 2.4s;
+}
+
+/* The three states ("current", "initial intervention", "final state") in the
+   isometrics box, right-aligned in a 135px wide box (Figma x 650, y 1360,
+   1380, 1400, so 6px between lines), in the same small caption style as
+   "Location / Roskilde, DK". The line for the drawing that's showing is bold
+   (image-cycle.js adds "is-current" to it). */
+#la-isometrics-legend {
+  --x: 650px; --y: 1360px; --w: 135px;
+  text-align: right;
+  --reveal-duration: 2.4s; /* only used if the slide-in is turned on again */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#la-isometrics-legend li { transition: font-weight 0.2s; }
+#la-isometrics-legend li.is-current { font-weight: 700; }
+
+/* Big main image: on the left (Figma x 30, y 922, 602 x 627) */
+#la-hero {
+  --x: 30px; --y: 922px; --w: 602px; --h: 627px;
+}
+
+/* Plan detail (#la-detail): not on the page right now. In Figma it's been
+   moved out of the page frame (57:10), and in the HTML its line is commented out. */
+
+/* Wide image: almost the whole width, near the bottom (Figma x 27, y 1630,
+   1225 x 308). The image for it is "bachelor.wide" in src/content/images.json. */
+#la-wide {
+  --x: 27px; --y: 1630px; --w: 1225px; --h: 308px;
+}
+
+/* "see full project (danish)": right-aligned, at the bottom right,
+   ending at x 1253 (Figma x 922, y 1996, 331px wide) */
+#la-full-project {
+  --x: 922px; --y: 1996px; --w: 331px;
+}

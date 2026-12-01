@@ -1,0 +1,37 @@
+/* --------------------------------------------------------------
+   BACKGROUND: the canvas inside .site-bg (see src/js/background/).
+   .site-bg by default is fixed to the screen (base.css).
+   -------------------------------------------------------------- */
+
+.site-bg__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The line layer (line-layer.js): on top of the stripes canvas. The wrapper
+   covers the whole background and cuts off whatever sticks out (overflow:
+   hidden), so the line never makes a short page longer. The <svg> inside is
+   placed in line with the 1280px page by line-layer.js. */
+.site-bg__line {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none; /* never in the way of the cursor */
+}
+.site-bg__line[hidden] { display: none; }
+.site-bg__line svg {
+  position: absolute;
+  top: 0;
+  display: block;
+}
+
+/* Page-length background: covers the whole page from top to bottom and
+   scrolls with the content (height is set by JS to the page height). */
+.site-bg.site-bg--page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+}

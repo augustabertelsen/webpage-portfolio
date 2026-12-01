@@ -1,0 +1,52 @@
+<!doctype html>
+<!--
+  FRONTPAGE  (Figma frame "Frontpage")
+  Text  -> src/content/text/en.json  ("home" section)
+  Links -> src/content/links.json
+  Positions -> src/styles/pages/home.css
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Augusta Stigkær Bertelsen</title>
+    <meta name="description" content="Augusta Stigkær Bertelsen: landscape architect, software developer and computational designer based in Copenhagen." />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body data-page="home">
+    <div class="site-bg" aria-hidden="true"></div>
+
+    <div class="page">
+      <!-- Shared nav: built by src/js/header.js -->
+      <header id="site-header"></header>
+
+      <main>
+        <!-- Intro statement -->
+        <!-- The intro is three text blocks (like in Figma), so the middle one can
+             have its own font: "Big text" for the first and last line, "Big text,
+             accent" for "landscape architect / software developer". The <h1> just
+             holds them together (for Google and screen readers it's one heading),
+             each <span> is placed on its own in home.css. -->
+        <h1 id="home-intro">
+          <span class="place t-display" id="home-intro-name" data-text="home.intro.name" data-figma="44:649"></span>
+          <span class="place t-display-accent" id="home-intro-roles" data-text="home.intro.roles" data-figma="96:5"></span>
+          <span class="place t-display" id="home-intro-place" data-text="home.intro.place" data-figma="96:7"></span>
+        </h1>
+
+        <!-- Bio / about me -->
+        <p class="place t-body middle-box" id="home-bio" data-text="home.bio" data-figma="52:39"></p>
+
+        <!-- Portrait image (black placeholder until set in images.json) -->
+        <figure class="place media" id="home-portrait" data-img="home.portrait" data-figma="50:2"></figure>
+
+        <!-- Contact -->
+        <ul class="place t-small align-right" id="home-contact">
+          <li><a data-link="email" data-text="home.contact.email" data-figma="50:9"></a></li>
+          <li><a data-link="github" data-text="home.contact.github" data-figma="52:13"></a></li>
+          <li><a data-link="linkedin" data-text="home.contact.linkedin" data-figma="52:11"></a></li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>

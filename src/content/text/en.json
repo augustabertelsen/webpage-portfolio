@@ -1,0 +1,46 @@
+{
+  "nav": {
+    "name": "augusta stigkær bertelsen",
+    "software": "software",
+    "landscape": "landscape"
+  },
+
+  "home": {
+    "intro": {
+      "name": "Augusta Stigkær Bertelsen is a",
+      "roles": "  landscape architect\n  software developer\n  spatial data scientist",
+      "place": "based in Copenhagen, DK"
+    },
+    "bio": "I work where computation meets design and the environment. With a bachelor’s in landscape architecture and now studying a master in software design, I'm interested in using ML and AI on real spatial and visual data to build tools for real world problems. My landscape background is what I build from: it shapes which problems I pick and how I approach them. I move between design thinking, spatial understanding and code, and I use all three together.",
+    "contact": {
+      "email": "augusta.bertelsen@gmail.com",
+      "github": "github",
+      "linkedin": "linkedin"
+    },
+    "portraitAlt": "Portrait of Augusta Stigkær Bertelsen"
+  },
+
+  "software": {
+    "webpagePortfolio": "webpage portfolio",
+    "plantValidator": "plant validator"
+  },
+
+  "landscape": {
+    "bachelor": {
+      "title": "bachelor project",
+      "yearLabel": "Year",
+      "year": "2025",
+      "locationLabel": "Location",
+      "location": "Roskilde, DK",
+      "process": "Process. Explain the analysis, the\nconcept and how the design developed.",
+      "description": "Taking on a site that had been written off: an abandoned sewage treatment plant at Sankt Hans Vest, by Roskilde Fjord, waiting to be demolished. Instead of clearing it, I approached it as a transformation unfolding over more than 100 years, seeing disturbance as a beginning rather than something to erase.\n\nOrthophotos from 1930 to 2024 showed a dynamic coastline and an open river mouth, until coastal protection in 1950 disconnected the site from the water.",
+      "description2": "Flood projections showed the high water level rising almost a metre by 2120. That makes the site unsuitable for building but ideal for a salt meadow, a habitat Denmark is losing fast. The project removes the coastal protection and drains, reopens the river mouth and lets the meadow migrate inland as the sea rises.\n\nIt explores what happens when the designer does less and lets time, water and succession shape the landscape.",
+      "isometrics": {
+        "existing": "current",
+        "initial": "initial intervention",
+        "final": "final state"
+      },
+      "fullProject": "see full project (danish)"
+    }
+  }
+}

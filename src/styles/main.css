@@ -1,0 +1,18 @@
+/* --------------------------------------------------------------
+   MAIN: imports every stylesheet in order. Later files win.
+   -------------------------------------------------------------- */
+
+@import './tokens.css';      /* colors, fonts, sizes, grid numbers */
+@import './base.css';        /* resets, page canvas, layers */
+@import './grid.css';        /* .place positioning system + grid overlay */
+@import './typography.css';  /* text styles .t-display, .t-nav ... */
+@import './media.css';       /* image boxes + filter layers */
+@import './motion.css';      /* reveal/scroll animation styles */
+@import './header.css';      /* shared nav positions */
+@import './background.css';  /* page backgrounds (wave canvas) */
+@import './dev-panel.css';   /* B tuning panel (dev only) */
+
+/* One file per page: positions of everything on that page */
+@import './pages/home.css';
+@import './pages/software.css';
+@import './pages/landscape.css';

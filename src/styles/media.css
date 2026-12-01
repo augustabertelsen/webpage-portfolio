@@ -1,0 +1,92 @@
+/* --------------------------------------------------------------
+   MEDIA: image boxes (class="media").
+   With no image set, a box is the black placeholder from Figma.
+
+   Every image box has 3 stacked layers the filter system can style:
+     img        -> color filters  (--img-filter: grayscale, contrast, duotone...)
+     ::after    -> overlay        (--img-overlay: gradients/colors, --img-blend: blend mode)
+     ::before   -> frame/line     (--line-width, --line-color)
+   All default to "nothing". Values come from src/js/filters/presets.js.
+   -------------------------------------------------------------- */
+
+.media {
+  background: var(--color-placeholder);
+  overflow: hidden;
+  isolation: isolate; /* keeps blend modes inside the box */
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;               /* fill the box, crop the overflow */
+  object-position: var(--focus, 50% 50%); /* per-image crop focus, e.g. --focus: 50% 20% */
+  /* The look from the B panel, images tab (image-look.js sets these three
+     variables on the image BOXES, and the images read them here):
+       --img-look-filter  grayscale(), contrast() ... and the SVG filters
+       --img-opacity      0 = invisible, 1 = solid
+       --img-zoom         how far zoomed in the image is inside its box
+     --img-filter is the filter preset (filters/presets.js). If neither filter
+     is set, the line is empty, which the browser treats as "no filter". */
+  filter: var(--img-look-filter, ) var(--img-filter, );
+  opacity: var(--img-opacity, 1);
+  scale: var(--img-zoom, 1);
+}
+
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--img-overlay, none);
+  mix-blend-mode: var(--img-blend, normal);
+  opacity: var(--img-overlay-opacity, 1);
+  pointer-events: none;
+}
+
+.media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: var(--line-width, 0px) solid var(--line-color, currentColor);
+  pointer-events: none;
+}
+
+/* Once a box has an image, the black placeholder color goes away, so images
+   with a see-through background (like my drawings) show the page behind them. */
+.media.has-image { background: transparent; }
+
+/* "fit": "contain" in images.json: show the WHOLE image inside the box
+   (nothing cut off), instead of filling the box and cropping. Good for drawings
+   and plans that don't have the same shape as their box. */
+.media[data-fit='contain'] img { object-fit: contain; }
+
+/* Boxes with several images that switch (data-img-cycle, image-cycle.js):
+   all the images lie on top of each other (position: absolute; inset: 0 =
+   stretched over the whole box), and only the one with "is-current" is
+   visible. --cycle-fade (config.js, images.cycleFade) is how long a fade takes.
+
+   How the fade works, so the drawing never goes see-through halfway:
+   - the new image ("is-current") is on top (z-index 2) and fades in
+   - the old one goes underneath (z-index 1) and stays fully visible at first.
+     It only starts fading out halfway through (transition-delay), when the
+     new one already covers most of it.
+   A CSS transition uses the settings of the state the element is going TO,
+   that's why the delay is on the "not current" rule and not on the other one. */
+.media[data-img-cycle] img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity var(--cycle-fade, 1s) ease-in-out calc(var(--cycle-fade, 1s) * 0.5);
+}
+.media[data-img-cycle] img.is-current {
+  opacity: var(--img-opacity, 1); /* the visible one also follows the panel's opacity */
+  z-index: 2;
+  transition-delay: 0s;
+}
+
+/* Opt a single image out of the global filter: data-filter="off" */
+.media[data-filter='off'] img { filter: none; }
+.media[data-filter='off']::after,
+.media[data-filter='off']::before { display: none; }

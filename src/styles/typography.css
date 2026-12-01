@@ -1,0 +1,134 @@
+/* --------------------------------------------------------------
+   TYPOGRAPHY: reusable text styles (like Figma text styles).
+   Put one of these classes on a text element. To change one
+   specific element only, override it in that page's CSS file.
+   -------------------------------------------------------------- */
+
+/* My handwriting font, "Augusta Pen": made from the free font Comforter Brush
+   with scripts/make_pen_font.py (thinner, upright pen strokes). @font-face
+   tells the browser "there's a font with this name, here's the file". The
+   browser only downloads a file when some text actually uses it.
+   There are three weights, each its own file, all under the same name. The
+   browser picks the file from the text's font-weight:
+     300 = light (the thinnest pen), 400 = regular, 700 = bold
+   To use it: font-family: 'Augusta Pen' (or pick it in the B panel, text tab,
+   where I can also pick the weight).
+   License: SIL Open Font License, copy in public/licenses/augusta-pen-OFL.txt. */
+@font-face {
+  font-family: 'Augusta Pen';
+  src: url('../assets/fonts/augusta-pen-light.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap; /* show the text in a fallback font until the file has loaded */
+}
+@font-face {
+  font-family: 'Augusta Pen';
+  src: url('../assets/fonts/augusta-pen-regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Augusta Pen';
+  src: url('../assets/fonts/augusta-pen-bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Big monospace text: "Augusta Stigkær Bertelsen is a ...", project titles */
+.t-display {
+  font-family: var(--display-font);
+  color: var(--display-color);
+  font-weight: var(--display-weight, 400); /* 300 light, 400 regular, 700 bold (tokens.css / B panel) */
+  font-size: var(--display-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  white-space: pre-wrap; /* keeps my line breaks + leading spaces from the text file */
+}
+
+/* Big text, accent: its own font, weight, color and size, so it can stand
+   out. "landscape architect / software developer" on the frontpage, and the
+   project titles (webpage portfolio, plant validator, bachelor project).
+   The line height is the same as the big text (52px), so the lines stay
+   exactly where they are in Figma whatever size I pick. */
+.t-display-accent {
+  font-family: var(--display-accent-font);
+  color: var(--display-accent-color);
+  font-weight: var(--display-accent-weight, 400);
+  font-size: var(--display-accent-size, var(--display-size));
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  white-space: pre-wrap;
+}
+
+/* Same, but light weight, the "PLACEHOLDER TEXT" blocks */
+.t-display-light {
+  font-family: var(--display-light-font);
+  color: var(--display-light-color);
+  font-weight: var(--display-light-weight, 300);
+  font-size: var(--display-size);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  white-space: pre-wrap;
+}
+
+/* Body text: the bio and the project descriptions. Small, regular weight
+   (Figma: Lilex Light 20 / 25, +5, but regular reads better on the site). */
+.t-body {
+  font-family: var(--body-font);
+  color: var(--body-color);
+  font-weight: var(--body-weight, 400);
+  font-size: var(--body-size, 20px);
+  line-height: var(--body-leading, 25px);
+  letter-spacing: var(--body-tracking, 5px);
+  white-space: pre-wrap; /* keeps the empty line between paragraphs from the text file */
+  /* justify = every full line reaches from the left edge to the right edge.
+     With justify, src/js/justify.js does the line breaking and spacing itself,
+     evenly (see that file). The last line of a paragraph stays left-aligned.
+     --body-align in tokens.css (or the B panel) switches it. */
+  text-align: var(--body-align, justify);
+  /* Only for left, center and right: let the browser split long words at the
+     end of a line (English rules, because <html lang="en").
+     --body-hyphens: auto = split words, none = never split. */
+  hyphens: var(--body-hyphens, auto);
+  -webkit-hyphens: var(--body-hyphens, auto); /* Safari needs its own name for it */
+}
+/* The lines justify.js makes: one block per line, never wrapping again */
+.t-body .jl-wrap { display: block; }
+.t-body .jl { display: block; white-space: nowrap; }
+
+/* Condensed mono: nav, name, "see full project" */
+.t-nav {
+  font-family: var(--nav-font);
+  color: var(--nav-color);
+  font-weight: var(--nav-weight, 400);
+  font-size: var(--nav-size);
+  line-height: var(--nav-leading);
+  letter-spacing: var(--nav-tracking);
+  white-space: nowrap;
+}
+
+/* Small sans: contact links */
+.t-small {
+  font-family: var(--small-font);
+  color: var(--small-color);
+  font-weight: var(--small-weight, 400);
+  font-size: var(--small-size);
+  line-height: var(--small-leading);
+}
+
+/* Tiny sans: image captions */
+.t-caption {
+  font-family: var(--caption-font);
+  color: var(--caption-color);
+  font-weight: var(--caption-weight, 400);
+  font-size: var(--caption-size);
+  line-height: var(--caption-leading);
+  white-space: pre-wrap;
+}
+
+/* Modifiers: always bold, whatever weight the text style has
+   (the current page in the menu, "see full project", labels) */
+.t-bold,
+.is-active { font-weight: 700; }

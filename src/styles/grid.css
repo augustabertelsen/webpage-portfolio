@@ -1,0 +1,97 @@
+/* --------------------------------------------------------------
+   GRID: how I place things on the page.
+
+   Give any element class="place", then set these in its CSS rule:
+
+     --col   which column it starts in (1-8)          default 1
+     --row   which row it starts in   (1, 2, 3 ...)   default 1
+     --span  how many columns wide                    default: natural width
+     --rows  how many rows tall                       default: natural height
+
+   Fine-tuning (when something sits a few px off the grid, like in Figma):
+     --nx / --ny   nudge right/down in px (negative = left/up)
+     --x / --y     ignore the grid, place at exact px from page top-left
+     --w / --h     exact width / height in px
+
+   Example:  #my-thing { --col: 5; --row: 7; --span: 3; --rows: 4; }
+   -------------------------------------------------------------- */
+
+/* Registered as non-inheriting so a placed element never accidentally
+   copies its parent's position values. */
+@property --col  { syntax: '*'; inherits: false; }
+@property --row  { syntax: '*'; inherits: false; }
+@property --span { syntax: '*'; inherits: false; }
+@property --rows { syntax: '*'; inherits: false; }
+@property --nx   { syntax: '*'; inherits: false; }
+@property --ny   { syntax: '*'; inherits: false; }
+@property --x    { syntax: '*'; inherits: false; }
+@property --y    { syntax: '*'; inherits: false; }
+@property --w    { syntax: '*'; inherits: false; }
+@property --h    { syntax: '*'; inherits: false; }
+
+:root {
+  --col-step: calc(var(--col-w) + var(--gutter));  /* distance from one column start to the next */
+  --row-step: calc(var(--row-h) + var(--gutter));
+}
+
+/* How the math works, using left as an example:
+     left = margin + (column - 1) x (column width + gap) + nudge
+   So column 1 starts at 30px, column 2 at 30 + 154 = 184px, and so on.
+   var(--x, ...) means: use --x if I set it, otherwise do the calculation.
+   If I don't set --span or --rows, the width/height calculation fails on
+   purpose, and the browser just uses the natural size of the content. */
+.place {
+  position: absolute; /* placed by exact position on the page, not by the flow of the text */
+  z-index: 2;         /* in front of the background and the grid overlay */
+  left:   var(--x, calc(var(--margin) + (var(--col, 1) - 1) * var(--col-step) + var(--nx, 0px)));
+  top:    var(--y, calc(var(--margin) + (var(--row, 1) - 1) * var(--row-step) + var(--ny, 0px)));
+  width:  var(--w, calc(var(--span) * var(--col-w) + (var(--span) - 1) * var(--gutter)));
+  height: var(--h, calc(var(--rows) * var(--row-h) + (var(--rows) - 1) * var(--gutter)));
+}
+
+/* Alignment helpers */
+.align-right { text-align: right; }
+.center-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Same, but only from top to bottom: the text sits in the middle of its box
+   vertically. Left, right or justified comes from the text style
+   (.t-body uses --body-align). For body text (the bio, project descriptions). */
+.middle-box {
+  display: flex;
+  align-items: center;
+}
+
+/* -- Grid overlay (dev helper, press G) -- */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  grid-template-columns: repeat(var(--cols), var(--col-w));
+  grid-auto-rows: var(--row-h);
+  gap: var(--gutter);
+  padding: var(--margin);
+  overflow: hidden;
+  pointer-events: none;
+}
+.show-grid .grid-overlay { display: grid; }
+
+.grid-overlay > div {
+  background: var(--color-grid);
+  outline: 1px solid var(--color-grid-line);
+  outline-offset: -1px;
+  position: relative;
+}
+.grid-overlay > div::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  font: 9px/1 var(--font-body);
+  color: var(--color-grid-line);
+}

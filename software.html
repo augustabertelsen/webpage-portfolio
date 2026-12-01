@@ -1,0 +1,34 @@
+<!doctype html>
+<!--
+  SOFTWARE PAGE  (Figma frame "software page")
+  Text  -> src/content/text/en.json  ("software" section)
+  Links -> src/content/links.json    (repo... URLs)
+  Positions -> src/styles/pages/software.css
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Software | Augusta Stigkær Bertelsen</title>
+    <meta name="description" content="Software projects by Augusta Stigkær Bertelsen." />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body data-page="software">
+    <div class="site-bg" aria-hidden="true"></div>
+
+    <div class="page">
+      <header id="site-header"></header>
+
+      <main>
+        <h1 class="visually-hidden">Software</h1>
+
+        <!-- Project list: each title links to its GitHub repo -->
+        <ul>
+          <li><a class="place t-display-accent" id="sw-portfolio" data-link="repoWebpagePortfolio" data-text="software.webpagePortfolio" data-figma="52:31"></a></li>
+          <li><a class="place t-display-accent" id="sw-plant" data-link="repoPlantValidator" data-text="software.plantValidator" data-figma="52:27"></a></li>
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>

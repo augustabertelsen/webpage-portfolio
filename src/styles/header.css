@@ -1,0 +1,18 @@
+/* --------------------------------------------------------------
+   HEADER: positions of the shared nav (same on every page).
+   -------------------------------------------------------------- */
+
+/* "augusta stigkær bertelsen": top left (not on frontpage) */
+#nav-name {
+  --col: 1; --row: 1;
+}
+
+/* "software": right-aligned to the end of column 7 */
+#nav-software {
+  --col: 7; --row: 1; --span: 1;
+}
+
+/* "landscape": right-aligned to the end of column 8 */
+#nav-landscape {
+  --col: 8; --row: 1; --span: 1;
+}

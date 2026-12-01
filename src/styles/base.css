@@ -1,0 +1,75 @@
+/* --------------------------------------------------------------
+   BASE: resets + the page "canvas" + stacking layers.
+
+   Layers, back to front:
+     z 0  .site-bg       background layer (for moving backgrounds later)
+     z 1  .grid-overlay  layout grid (G to toggle)
+     z 2  content        everything else
+   -------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Links on hover: bold and slightly bigger, no underline.
+   - Only real links (a[href]). Links without a URL yet don't react.
+   - `scale` makes it bigger without moving anything around it (it's a visual
+     effect, like transform, so the layout doesn't change).
+   - Lilex is monospaced, so bold letters are as wide as regular ones and the
+     text doesn't jump sideways.
+   - How much it grows: --link-hover-scale in tokens.css (or the B panel). */
+a[href] {
+  display: inline-block;          /* scale only works on block-like elements */
+  transform-origin: left center;  /* grows out from its left edge */
+  transition: scale 0.2s ease;
+}
+a[href]:hover {
+  font-weight: 700;
+  scale: var(--link-hover-scale, 1.06);
+}
+/* Right-aligned links (menu, contact links, "see full project") grow out from
+   their right edge, so they stay lined up with the grid. */
+a[href].align-right,
+.align-right a[href] { transform-origin: right center; }
+.link-empty { cursor: default; }
+
+/* Readable by screen readers + Google, invisible on screen */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Background layer: fixed behind everything. Empty for now. */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* The page canvas: 1280px wide like the Figma frames, centered.
+   Each page sets its own height (--page-h) in styles/pages/. */
+.page {
+  position: relative;
+  z-index: 2;
+  width: var(--page-w);
+  height: var(--page-h, 100vh);
+  margin: 0 auto;
+}

@@ -1,0 +1,9 @@
+/* --------------------------------------------------------------
+   SOFTWARE PAGE: positions (Figma frame "software page").
+   -------------------------------------------------------------- */
+
+body[data-page='software'] { --page-h: 901px; }
+
+/* Project titles: each links to its GitHub repo (links.json) */
+#sw-portfolio { --col: 1; --row: 3; }
+#sw-plant     { --col: 1; --row: 4; }   /* Figma: y 510, right on row 4 */

@@ -1,0 +1,79 @@
+<!doctype html>
+<!--
+  LANDSCAPE ARCHITECTURE PAGE  (Figma frame "landscape architecture page")
+  Text   -> src/content/text/en.json  ("landscape" section)
+  Images -> src/content/images.json   ("bachelor.*")
+  Links  -> src/content/links.json    ("bachelorFullProject")
+  Positions -> src/styles/pages/landscape.css
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landscape architecture | Augusta Stigkær Bertelsen</title>
+    <meta name="description" content="Landscape architecture projects by Augusta Stigkær Bertelsen." />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+
+  <body data-page="landscape">
+    <div class="site-bg" aria-hidden="true"></div>
+
+    <div class="page">
+      <header id="site-header"></header>
+
+      <main>
+        <!-- ---- PROJECT: bachelor project 2025 ---- -->
+        <article id="bachelor-2025">
+          <h1 class="place t-display-accent" id="la-title" data-text="landscape.bachelor.title" data-figma="52:41"></h1>
+
+          <figure class="place media" id="la-hero" data-img="bachelor.hero" data-figma="44:536"></figure>
+
+          <dl class="place t-caption" id="la-year">
+            <dt data-text="landscape.bachelor.yearLabel" data-figma="94:2"></dt>
+            <dd data-text="landscape.bachelor.year" data-figma="94:3"></dd>
+          </dl>
+
+          <dl class="place t-caption" id="la-location">
+            <dt data-text="landscape.bachelor.locationLabel" data-figma="44:521"></dt>
+            <dd data-text="landscape.bachelor.location" data-figma="44:522"></dd>
+          </dl>
+
+          <!-- The plan detail ("bachelor.detail", Figma 57:10) isn't on the page right now.
+               To put it back, I add this line again and give #la-detail a position in landscape.css:
+               <figure class="place media" id="la-detail" data-img="bachelor.detail" data-figma="57:10"></figure> -->
+
+          <!-- Wide image at the bottom left. Its image is "bachelor.wide" in images.json. -->
+          <figure class="place media" id="la-wide" data-img="bachelor.wide" data-figma="82:2"></figure>
+
+          <!-- The three isometrics in one box. data-img-cycle lists their image keys
+               (from images.json), and the box shows them one at a time: 1, 2, 3, 1 ...
+               How fast is cycleInterval in config.js (images), or the B panel.
+               It used to slide up when its place came into view and zoom on hover.
+               Those are switched off, but the code is still there. To turn them on
+               again, I add these to the <figure> (and the first two to the <ol>):
+                 data-reveal="rise" data-reveal-after="view" data-hover-zoom
+               See docs/05-motion.md. -->
+          <figure class="place media" id="la-isometrics" data-figma="44:527"
+                  data-img-cycle="bachelor.gallery1, bachelor.gallery2, bachelor.gallery3"></figure>
+
+          <!-- The three states in the corner of the isometrics box. The text is in
+               en.json (landscape.bachelor.isometrics). data-cycle-legend="la-isometrics"
+               ties it to the box: the line for the drawing that's showing turns bold
+               (image-cycle.js). -->
+          <ol class="place t-caption" id="la-isometrics-legend" data-cycle-legend="la-isometrics">
+            <li data-text="landscape.bachelor.isometrics.existing" data-figma="86:2"></li>
+            <li data-text="landscape.bachelor.isometrics.initial" data-figma="86:3"></li>
+            <li data-text="landscape.bachelor.isometrics.final" data-figma="86:4"></li>
+          </ol>
+
+          <!-- The project description, in two columns at the top right: the site and
+               its history (description), then what the project does (description2). -->
+          <p class="place t-body middle-box" id="la-description" data-text="landscape.bachelor.description" data-figma="57:14"></p>
+          <p class="place t-body middle-box" id="la-description-2" data-text="landscape.bachelor.description2" data-figma="99:9"></p>
+
+          <a class="place t-nav t-bold align-right" id="la-full-project" data-link="bachelorFullProject" data-text="landscape.bachelor.fullProject" data-figma="57:16"></a>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+/* --------------------------------------------------------------
+   FRONTPAGE: positions (Figma frame "Frontpage").
+   Grid reminder: --col 1-8, --row 1, 2, 3..., --span = cols wide, --rows = rows tall.
+   Press G in the browser to see the grid with col,row labels.
+   -------------------------------------------------------------- */
+
+body[data-page='home'] { --page-h: 2128px; }
+
+/* The intro, in three blocks (Figma 44:649, 96:5, 96:7), all at the left margin:
+     "Augusta Stigkær Bertelsen is a"   y 350 (row 3)
+     "landscape architect / software
+      developer / spatial data scientist"  y 414, three lines
+     "based in Copenhagen, DK"          y 576 */
+#home-intro-name  { --col: 1; --row: 3; --span: 8; }
+#home-intro-roles { --col: 1; --row: 3; --ny: 64px; --span: 8; }   /* y 414: 12px under the first line, 3 lines */
+#home-intro-place { --col: 1; --row: 3; --ny: 226px; --span: 8; }  /* y 576 */
+
+/* Bio / about me: body text, in the middle of its box from top to bottom.
+   Figma 52:39: x 184, y 1006, 450 x 620. In Figma it's right-aligned, but
+   on the site it's justified (Figma can't do that), see justify.js. */
+#home-bio {
+  --x: 184px; --y: 1006px; --w: 450px; --h: 620px;
+}
+
+/* Portrait image (black box) */
+#home-portrait {
+  --col: 5; --row: 7; --span: 3; --rows: 4;
+}
+
+/* email / github / linkedin: right-aligned to the end of column 7 */
+#home-contact {
+  /* 3 columns wide so the longer email fits. Figma: email at y 1708, github
+     1736, linkedin 1764 (row 11 starts at 1630, so 78px below it) */
+  --col: 5; --row: 11; --ny: 78px; --span: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 14px; /* 28px from line to line in Figma, minus the 14px line height */
+}

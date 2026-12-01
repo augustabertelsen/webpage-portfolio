@@ -1,0 +1,12 @@
+{
+  "_note": "src = file name inside public/images/ (the small web versions, made with scripts/make_web_images.py from the originals in src/assets/images-original/). Empty src = black placeholder box. alt = short description for screen readers / Google. fit: 'contain' = show the whole image instead of filling the box and cropping it.",
+
+  "home.portrait":       { "src": "portrait-hq.jpg", "alt": "Portrait of Augusta Stigkær Bertelsen" },
+
+  "bachelor.hero":       { "src": "helhedsplan_traad.webp", "alt": "Bachelor project 2025, main image" },
+  "bachelor.detail":     { "src": "snit_traad.webp", "alt": "Bachelor project 2025, detail" },
+  "bachelor.wide":       { "src": "concept.webp", "alt": "Bachelor project 2025, wide image" },
+  "bachelor.gallery1":   { "src": "iso1_eksisterende_traad.webp", "fit": "contain", "alt": "Isometric drawing of the site before the intervention" },
+  "bachelor.gallery2":   { "src": "iso2_50aar_traad.webp", "fit": "contain", "alt": "Isometric drawing of the site about 50 years after the intervention" },
+  "bachelor.gallery3":   { "src": "iso3_100aar_traad.webp", "fit": "contain", "alt": "Isometric drawing of the site about 100 years after the intervention, with a mature salt meadow" }
+}

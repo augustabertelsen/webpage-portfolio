@@ -1,0 +1,83 @@
+/* --------------------------------------------------------------
+   TOKENS: every design value in one place (= my Figma styles).
+   Change a value here -> it changes everywhere on the site.
+   -------------------------------------------------------------- */
+
+:root {
+  /* -- Colors -- */
+  --color-bg: #ffffff;
+  --color-text: #000000;
+  --color-placeholder: #000000;   /* the black image boxes */
+  --color-grid: rgba(255, 0, 80, 0.07);       /* grid overlay fill */
+  --color-grid-line: rgba(255, 0, 80, 0.25);  /* grid overlay outline */
+
+  /* -- Fonts -- */
+  /* All text is Lilex for now. To give a group its own font again,
+     change its line (e.g. --font-nav: 'Iosevka Charon Mono', monospace;)
+     and re-add that font's import in src/main.js. */
+  --font-display: 'Lilex', ui-monospace, monospace;   /* big text */
+  --font-nav: 'Lilex', ui-monospace, monospace;       /* nav + small links (was Iosevka Charon Mono) */
+  --font-body: 'Lilex', ui-monospace, monospace;      /* small info text (was Inter) */
+
+  /* -- Text styles: font, weight + color per kind of text --
+     (The B panel -> "text" tab changes these live; "Copy CSS" there gives
+     me updated lines to paste over this block.)
+     Weight: 300 = light, 400 = regular, 700 = bold. Lilex and Augusta Pen
+     have all three. */
+  --display-font: 'Lilex', ui-monospace, monospace;        /* big text: intro, project titles */
+  --display-weight: 400;
+  --display-color: #544c39;
+  --display-accent-font: 'Augusta Pen', cursive;          /* big text, accent: landscape architect / software developer, project titles */
+  --display-accent-weight: 400;
+  --display-accent-color: #544c39;
+  --display-accent-size: 45px;  /* its own size (the other big text is --display-size below) */
+  --display-light-font: 'Lilex', ui-monospace, monospace;  /* big light text: PLACEHOLDER blocks */
+  --display-light-weight: 300;
+  --display-light-color: #386dcf;
+  --body-font: 'Lilex', ui-monospace, monospace;               /* body text: bio, project descriptions */
+  --body-weight: 400;
+  --body-color: #544c39;
+  --body-size: 20px;
+  --body-align: justify;  /* left | justify | center | right */
+  --body-justify-letters: 0.5; /* when justified: how much of a line's leftover space goes between the letters (0 = all to the word gaps, 1 = all to the letters) */
+  --body-hyphens: auto;   /* auto = long words can be split at the end of a line, none = never */
+  --nav-font: 'Lilex', ui-monospace, monospace;                /* nav, name, "see full project" */
+  --nav-weight: 400;
+  --nav-color: #544c39;
+  --small-font: 'Lilex', ui-monospace, monospace;             /* contact links */
+  --small-weight: 400;
+  --small-color: #544c39;
+  --caption-font: 'Lilex', ui-monospace, monospace;           /* captions: Location / Roskilde */
+  --caption-weight: 400;
+  --caption-color: #544c39;
+
+  /* Links on hover: they turn bold and grow a little (no underline).
+     1 = no growing, 1.06 = 6% bigger. The B panel's text tab has a slider for it. */
+  --link-hover-scale: 1.22;
+
+  /* -- Type styles (size / line height / letter spacing) -- */
+  --display-size: 40px;
+  --display-leading: 52px;
+  --display-tracking: 5px;
+
+  --body-leading: 25px;   /* bio, descriptions */
+  --body-tracking: 2px;   /* Figma has 5px, but 2px fits more letters per line, so justified text spreads more evenly */
+
+  --nav-size: 20px;
+  --nav-leading: 52px;
+  --nav-tracking: -1.44px;
+
+  --small-size: 20px;     /* contact links on frontpage */
+  --small-leading: 14px;
+
+  --caption-size: 11px;   /* "Location / Roskilde, DK" */
+  --caption-leading: 14px;
+
+  /* -- Page layout grid (same as Figma) -- */
+  --page-w: 1280px;
+  --margin: 30px;
+  --cols: 8;
+  --col-w: 142px;
+  --gutter: 12px;
+  --row-h: 148px;
+}
