@@ -1,6 +1,6 @@
 # Digital portfolio
 
-The code for my portfolio website, which shows my coding projects and my bachelor's project in landscape architecture. I designed it in Figma and built it in code, going back and forth between the two. The project has also been a chance to explore how I can work side by side with claude code, combining my own programming skills with learning how to use generative AI well in my work.
+The code for my portfolio website, which shows my coding projects and my bachelor's project in landscape architecture. I designed it in Figma and built it in code, iteratively going back and forth between the two. The project has also been a chance to explore how I can work side by side with claude code, combining my own programming skills with learning how to use generative AI well in my work.
 
 It's a static site: plain HTML, CSS and JavaScript, with [Vite](https://vitejs.dev) to run and build it.
 
