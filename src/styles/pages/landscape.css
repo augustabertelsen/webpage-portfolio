@@ -18,15 +18,22 @@ body[data-page='landscape'] { --page-h: 2128px; }
   --col: 1; --row: 3; /* Figma: y 350, right on row 3 */
 }
 
-/* The project description: two columns of body text at the top right, each
-   left-aligned and in the middle of its box from top to bottom.
-     description   the site and its history  (Figma 57:14: x 645, y 182, 294 x 628)
-     description2  what the project does     (Figma 99:9:  x 952, y 163, 294 x 628)
+/* The project description, in two text blocks of body text:
+     description   the site               on the left, under Year / Location
+                                          (Figma 57:14: x 30, y 555, 450 wide)
+     description2  history, flood risk    on the right, at the top
+                   and what the project   (Figma 99:9: x 646, y 252, 448 wide)
+                   does
+   Like in Figma, the last lines of the two blocks line up at the bottom
+   ("something to erase." and "the landscape."). So instead of centering the
+   text in its box, both boxes end at the same line, y 825, and the text sits
+   at the bottom of its box (align-items: flex-end). That way they stay lined
+   up however many lines the text gets.
    In Figma these two have a 20px line height, a bit tighter than the bio on
    the frontpage (25px, the body text style's own). If I want them the same,
    I delete the two line-height lines. */
-#la-description   { --x: 645px; --y: 182px; --w: 294px; --h: 628px; line-height: 20px; }
-#la-description-2 { --x: 952px; --y: 163px; --w: 294px; --h: 628px; line-height: 20px; }
+#la-description   { --x: 30px;  --y: 555px; --w: 450px; --h: 270px; line-height: 20px; align-items: flex-end; }
+#la-description-2 { --x: 646px; --y: 252px; --w: 448px; --h: 573px; line-height: 20px; align-items: flex-end; }
 
 /* Two small captions under the title, side by side: "Year / 2025" (Figma
    x 30, y 471) and "Location / Roskilde, DK" (x 92, y 471). The second line

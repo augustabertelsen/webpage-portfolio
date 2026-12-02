@@ -350,14 +350,20 @@ export function initStripes(host, s, url, { interactive }) {
   // to a page with a different height), the canvas is resized. Resizing a canvas
   // wipes it, so I draw again straight away, in the same frame. If I waited for the
   // next frame, there would be one blank frame, which shows as a flash.
-  new ResizeObserver(() => {
+  const refitIfNeeded = () => {
     const now = pageSize();
     if (Math.abs(now.h - size.h) > 1 || now.w !== size.w) {
       fitToPage();
       if (frame) { cancelAnimationFrame(frame); frame = 0; }
       render();
     }
-  }).observe(document.querySelector('.page') ?? document.body); // watch the page's size
+  };
+  new ResizeObserver(refitIfNeeded).observe(document.querySelector('.page') ?? document.body); // watch the page's size
+  // The page is always 1280px wide, so it doesn't notice when the browser window
+  // gets wider or narrower. But the background covers the whole window, and the
+  // page sits in the middle of it, so on a window resize it has to be fitted again
+  // too (otherwise it stops short and leaves a white strip on the right).
+  window.addEventListener('resize', refitIfNeeded);
 
   const layers = new Image();
   layers.onload = () => { renderer.setLayers(layers); fullRedraw = true; requestRender(); };
